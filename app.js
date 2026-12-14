@@ -141,8 +141,8 @@ const views = {
     const yrs = [];
     for (let yy = Y0; yy <= Y1; yy++) { const r = rOf(String(yy)); yrs.push({ y: yy, r, avg: avgYear(yy), c: r ? hue(r) : '', go: esc(JSON.stringify({ v: 'year', y: yy })) }); }
     return `<section class="lvl">${head(`${y} in a line`)}<div class="legend"><span class="lg d">days</span><span class="lg w">week average</span><span class="lg m">month average</span><span class="lg o">your month rating</span></div>
-      ${Graph.year({ total, days, weeks: [...weeks.values()], months })}
-      <h2 class="h2">All your years</h2><div class="legend"><span class="lg y">your year rating</span><span class="lg a">months average</span></div>${Graph.years(yrs)}</section>`;
+      <div class="chartwrap">${Graph.year({ total, days, weeks: [...weeks.values()], months })}</div>
+      <h2 class="h2">All your years</h2><div class="legend"><span class="lg y">your year rating</span><span class="lg a">months average</span></div><div class="chartwrap">${Graph.years(yrs)}</div></section>`;
   },
 
   numbers({ y }) {
