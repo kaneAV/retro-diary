@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src blob: data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dimension Diary</title>
+<link rel="stylesheet" href="fonts/archivo/400.css">
+<link rel="stylesheet" href="fonts/archivo/700.css">
+<link rel="stylesheet" href="fonts/bangers/index.css">
+<link rel="stylesheet" href="fonts/caveat/700.css">
+<link rel="stylesheet" href="fonts/special-elite/index.css">
+<link rel="stylesheet" href="fonts/audiowide/index.css">
+<link rel="stylesheet" href="fonts/bungee/index.css">
+<link rel="stylesheet" href="fonts/bebas-neue/index.css">
+<link rel="stylesheet" href="fonts/press-start-2p/index.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dims.css">
+</head>
+<body class="locked dim-hub">
+<header id="top">
+  <div class="logo"><span>DIMENSION</span><span>DIARY</span></div>
+  <nav class="nav">
+    <button class="btn" data-nav="timeline">Multiverse</button>
+    <button class="btn" data-nav="today">Today</button>
+    <button class="btn" data-nav="graph">Graph</button>
+    <button class="btn" data-nav="numbers">Numbers</button>
+    <button class="btn" data-nav="tags">Tags</button>
+  </nav>
+  <div class="tools">
+    <button class="btn" id="mute"></button>
+    <button class="btn" id="export" title="Copy your diary and photos to a folder">Export</button>
+    <button class="btn" id="lockbtn">Lock</button>
+  </div>
+</header>
+<div id="crumbs"></div>
+<main id="view"></main>
+<div id="pops"></div>
+<div id="fx"></div>
+<div id="lightbox"></div>
+<div id="lock"></div>
+<script src="web.js"></script>
+<script src="dates.js"></script>
+<script src="sfx.js"></script>
+<script src="graph.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

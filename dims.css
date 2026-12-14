@@ -1,0 +1,123 @@
+/* The seven year dimensions plus the multiverse hub. Each sets the variables style.css reads.
+   --tex is a full background-layer list (images with position/size); --bg is the base colour under it. */
+:root, .dim-hub {
+  --bg: #14121c; --paper: #201c2e; --ink: #f4f1ff; --a1: #ff2a55; --a2: #00c2ff; --a3: #ffd21f; --on-a1: #fff; --on-a2: #0c0a14;
+  --font-d: 'Bangers', cursive; --fs: 1; --bd: 3px; --radius: 4px;
+  --shadow: 6px 6px 0 #000; --shadow-s: 3px 3px 0 #000; --hl-shadow: -4px 0 0 #00c2ff, 4px 0 0 #ff2a55;
+  --tex: radial-gradient(circle, rgba(255, 255, 255, .07) 1.5px, transparent 2px) 0 0 / 10px 10px,
+         radial-gradient(60% 50% at 80% 0%, rgba(255, 42, 85, .22), transparent 70%),
+         radial-gradient(50% 50% at 0% 100%, rgba(0, 194, 255, .2), transparent 70%);
+}
+
+/* 0 Halftone City: newsprint, red/black ink, Ben-Day dots, offset print */
+.dim-0 {
+  --bg: #f3e6c8; --paper: #fffaf0; --ink: #141414; --a1: #e2252b; --a2: #1f5fd6; --a3: #ffd21f; --on-a1: #fff; --on-a2: #fff;
+  --font-d: 'Bangers', cursive; --fs: 1; --bd: 3px; --radius: 2px;
+  --shadow: 6px 6px 0 #141414; --shadow-s: 3px 3px 0 #141414; --hl-shadow: -3px 0 0 #00b7ff, 3px 0 0 #ff2a55, 6px 6px 0 #141414;
+  --tex: radial-gradient(circle, rgba(226, 37, 43, .2) 1.7px, transparent 2.2px) 0 0 / 10px 10px,
+         radial-gradient(circle, rgba(31, 95, 214, .13) 1.7px, transparent 2.2px) 5px 5px / 10px 10px;
+}
+.dim-0 .panel { background-image: radial-gradient(circle, rgba(226, 37, 43, .12) 1.2px, transparent 1.6px); background-size: 7px 7px; background-position: right bottom; }
+.dim-0 .wcell { background-image: radial-gradient(circle, rgba(255, 255, 255, .25) 1.5px, transparent 2px); background-size: 6px 6px; }
+
+/* 1 Watercolor Drift: pastel washes, soft edges, painterly */
+.dim-1 {
+  --bg: #f8f0f6; --paper: rgba(255, 255, 255, .7); --ink: #2d2545; --a1: #e8508f; --a2: #229e9b; --a3: #8f6fe0; --on-a1: #fff; --on-a2: #fff;
+  --font-d: 'Caveat', cursive; --fs: 1.3; --bd: 2px; --radius: 24px 16px 28px 14px;
+  --shadow: 0 14px 30px rgba(140, 90, 170, .2); --shadow-s: 0 5px 12px rgba(140, 90, 170, .18);
+  --hl-shadow: 3px 3px 0 rgba(232, 80, 143, .35), -3px -2px 0 rgba(34, 158, 155, .35);
+  --tex: radial-gradient(38% 34% at 14% 18%, rgba(247, 160, 200, .55), transparent 70%),
+         radial-gradient(34% 40% at 86% 22%, rgba(130, 210, 208, .55), transparent 70%),
+         radial-gradient(44% 40% at 62% 88%, rgba(196, 176, 244, .6), transparent 70%),
+         radial-gradient(30% 30% at 18% 86%, rgba(255, 212, 160, .55), transparent 70%);
+}
+.dim-1 .panel, .dim-1 .btn, .dim-1 .rb { border-color: rgba(45, 37, 69, .28); backdrop-filter: blur(6px); }
+.dim-1 .hl { font-weight: 700; }
+.dim-1 .stamp { border-radius: 50%; border-color: rgba(45, 37, 69, .3); }
+
+/* 2 Paper Punk: cut-paper zine collage, ransom letters, tape */
+.dim-2 {
+  --bg: #e7e1d0; --paper: #fbf8ef; --ink: #121212; --a1: #ff2d6f; --a2: #00a854; --a3: #ffe600; --on-a1: #fff; --on-a2: #fff;
+  --font-d: 'Special Elite', monospace; --fs: 1; --bd: 3px; --radius: 0;
+  --shadow: 5px 6px 0 #121212; --shadow-s: 3px 3px 0 #121212; --hl-shadow: none;
+  --tex: repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .06) 22px 23px),
+         linear-gradient(103deg, rgba(255, 45, 111, .14) 0 28%, transparent 28% 63%, rgba(0, 168, 84, .1) 63%);
+}
+.dim-2 .hl .w span { background: #fff; border: 1.5px solid #121212; padding: 0 .06em; margin: 0 .03em; }
+.dim-2 .hl .w span:nth-child(3n + 1) { background: #121212; color: #fff; transform: rotate(3deg); font-family: 'Bangers', cursive; }
+.dim-2 .hl .w span:nth-child(3n) { background: var(--a3); transform: rotate(-4deg); }
+.dim-2 .hl .w span:nth-child(4n) { background: var(--a1); color: #fff; font-family: 'Bebas Neue', sans-serif; transform: rotate(2deg) translateY(4px); }
+.dim-2 .panel { position: relative; }
+.dim-2 .panel:nth-child(odd) { transform: rotate(-1deg); }
+.dim-2 .panel:nth-child(even) { transform: rotate(1.1deg); }
+.dim-2 .mpanel::before, .dim-2 .wday::before, .dim-2 .lockbox::before {
+  content: ''; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px;
+  background: rgba(255, 230, 0, .75); transform: translateX(-50%) rotate(-4deg); border-left: 2px dotted rgba(0, 0, 0, .2); border-right: 2px dotted rgba(0, 0, 0, .2);
+}
+
+/* 3 Neon Grid: future city at night, glow, scrolling floor grid */
+.dim-3 {
+  --bg: #0c0524; --paper: rgba(24, 10, 58, .85); --ink: #efe9ff; --a1: #ff2bd6; --a2: #00e5ff; --a3: #ffb400; --on-a1: #fff; --on-a2: #0c0524;
+  --font-d: 'Audiowide', sans-serif; --fs: .82; --bd: 2px; --radius: 6px;
+  --shadow: 0 0 0 1px #00e5ff, 0 0 22px rgba(0, 229, 255, .45); --shadow-s: 0 0 12px rgba(255, 43, 214, .55);
+  --hl-shadow: 0 0 10px #ff2bd6, 0 0 28px #ff2bd6, 3px 0 0 #00e5ff;
+  --tex: radial-gradient(ellipse at 50% 115%, rgba(255, 43, 214, .4), transparent 60%),
+         linear-gradient(180deg, #0c0524 0%, #1d0a45 100%);
+}
+body.dim-3::before {
+  content: ''; position: fixed; left: -50%; right: -50%; bottom: 0; height: 60%; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(0, 229, 255, .35) 0 2px, transparent 2px 64px),
+              repeating-linear-gradient(0deg, rgba(0, 229, 255, .35) 0 2px, transparent 2px 64px);
+  transform: perspective(420px) rotateX(66deg); transform-origin: bottom; animation: gridmove 1.6s steps(8) infinite;
+}
+@keyframes gridmove { to { background-position: 0 64px; } }
+.dim-3 .panel, .dim-3 .btn, .dim-3 .rb { border-color: var(--a2); }
+.dim-3 .stamp { box-shadow: 0 0 10px var(--h); border-color: #fff; }
+
+/* 4 Pattern Bazaar: bright folk patterns, layered colour shadows */
+.dim-4 {
+  --bg: #ffb627; --paper: #fff6e3; --ink: #1d1a16; --a1: #d62839; --a2: #13897a; --a3: #7b2cbf; --on-a1: #fff; --on-a2: #fff;
+  --font-d: 'Bungee', sans-serif; --fs: .8; --bd: 4px; --radius: 14px;
+  --shadow: 6px 6px 0 #d62839, 12px 12px 0 #1d1a16; --shadow-s: 3px 3px 0 #7b2cbf;
+  --hl-shadow: 4px 4px 0 #d62839, 8px 8px 0 #13897a;
+  --tex: radial-gradient(circle, #d62839 0 4px, transparent 5px) 0 0 / 44px 44px,
+         radial-gradient(circle, #7b2cbf 0 3px, transparent 4px) 22px 22px / 44px 44px,
+         repeating-linear-gradient(45deg, rgba(255, 255, 255, .22) 0 11px, transparent 11px 22px),
+         repeating-linear-gradient(-45deg, rgba(19, 137, 122, .12) 0 11px, transparent 11px 22px);
+}
+.dim-4 .panel { background-image: linear-gradient(90deg, #d62839 0 25%, #13897a 25% 50%, #7b2cbf 50% 75%, #ffb627 75%); background-size: 100% 7px; background-repeat: no-repeat; }
+
+/* 5 Ink Noir: black and white, one red, rain and grain */
+.dim-5 {
+  --bg: #0f0f0f; --paper: #191919; --ink: #f1f1f1; --a1: #ff2a2a; --a2: #e9e9e9; --a3: #ff2a2a; --on-a1: #fff; --on-a2: #111;
+  --font-d: 'Bebas Neue', sans-serif; --fs: 1.12; --bd: 3px; --radius: 0;
+  --shadow: 7px 7px 0 #ff2a2a; --shadow-s: 3px 3px 0 #555; --hl-shadow: 4px 4px 0 #ff2a2a;
+  --tex: repeating-linear-gradient(115deg, rgba(255, 255, 255, .035) 0 1px, transparent 1px 9px),
+         radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, .1), transparent 60%);
+}
+body.dim-5::before {
+  content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(100deg, transparent 0 46px, rgba(255, 255, 255, .07) 46px 47px);
+  background-size: 200px 200px; animation: rain .5s steps(4) infinite;
+}
+@keyframes rain { to { background-position: -40px 200px; } }
+
+.dim-5 .rb.on { background: var(--a1); }
+.dim-5 .chart .dpt { filter: grayscale(1); }
+
+/* 6 Pixel Brick: blocky toy pixels, sky blue, hard steps */
+.dim-6 {
+  --bg: #5cc8f5; --paper: #fffdf5; --ink: #1b1b1b; --a1: #e8322a; --a2: #1f9d3a; --a3: #ffc400; --on-a1: #fff; --on-a2: #fff;
+  --font-d: 'Press Start 2P', monospace; --fs: .55; --bd: 4px; --radius: 0;
+  --shadow: 8px 8px 0 rgba(0, 0, 0, .3); --shadow-s: 4px 4px 0 #1b1b1b; --hl-shadow: 4px 4px 0 #1b1b1b, 8px 8px 0 #e8322a;
+  --tex: linear-gradient(45deg, rgba(255, 255, 255, .13) 25%, transparent 25% 75%, rgba(255, 255, 255, .13) 75%) 0 0 / 32px 32px,
+         linear-gradient(45deg, rgba(255, 255, 255, .13) 25%, transparent 25% 75%, rgba(255, 255, 255, .13) 75%) 16px 16px / 32px 32px;
+}
+.dim-6 .hl { line-height: 1.25; }
+.dim-6 .tag, .dim-6 .newtag { border-radius: 0; }
+.dim-6 .photos img { image-rendering: pixelated; }
+
+/* busy backgrounds: give loose text a paper backing */
+.dim-4 #crumbs, .dim-4 .ch, .dim-4 .avg, .dim-4 .sub, .dim-4 .legend, .dim-4 .ydim { background: var(--paper); border-radius: 8px; padding: 2px 10px; width: fit-content; }
+.dim-5 .stamp:not(.none) { background: #f1f1f1; color: #111; filter: none; }
+.dim-4 .ch { justify-self: center; }
