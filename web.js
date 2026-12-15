@@ -140,8 +140,6 @@
   }
 
   addEventListener('DOMContentLoaded', () => {
-    const b = Object.assign(document.createElement('button'), { className: 'btn', id: 'import', textContent: 'Import', title: 'Load a backup file (or the desktop app\'s export) into this browser' });
-    document.getElementById('export').after(b);
     document.getElementById('export').title = 'Download a backup file of your diary and photos';
   });
 
@@ -151,8 +149,8 @@
       const [f] = await pickFiles('.json,application/json');
       if (!f) return;
       let d;
-      try { d = JSON.parse(await f.text()); } catch { return alert("That file isn't a Dimension Diary backup."); }
-      if (!isData(d)) return alert("That file isn't a Dimension Diary backup.");
+      try { d = JSON.parse(await f.text()); } catch { return alert("That file isn't a Retro Diary backup."); }
+      if (!isData(d)) return alert("That file isn't a Retro Diary backup.");
       const n = Object.keys(d.e).length, cur = Object.keys(mem?.e || {}).length;
       if (!confirm(`Replace the diary in this browser (${cur} entries) with this backup (${n} entries)?`)) return;
       for (const [name, url] of Object.entries(d.photos || {})) {

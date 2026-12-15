@@ -286,7 +286,7 @@ async function showLock() {
 
 function drawLock() {
   const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'del', '0', 'ok'];
-  $('#lock').innerHTML = `<div class="lockbox panel">${headline('DIMENSION DIARY')}<p class="lmsg">${esc(lock.msg)}</p>
+  $('#lock').innerHTML = `<div class="lockbox panel">${headline('RETRO DIARY')}<p class="lmsg">${esc(lock.msg)}</p>
     <div class="pin">${Array.from({ length: 6 }, (_, i) => `<i class="${i < lock.buf.length ? 'f' : ''}"></i>`).join('')}</div>
     <div class="pad">${keys.map(k => `<button class="btn" data-key="${k}" aria-label="${k}">${k === 'del' ? '&larr;' : k === 'ok' ? 'OK' : k}</button>`).join('')}</div>
     ${lock.mode === 'check' ? window.api.forgotHtml || '<p class="forgot">Forgot it? Close the app and delete pin.json in %APPDATA%\\dimension-diary. Your diary stays.</p>' : ''}</div>`;
@@ -362,6 +362,11 @@ document.addEventListener('click', async e => {
   if (t.closest('#lightbox')) return $('#lightbox').classList.remove('on');
   if (t.closest('#mute')) { Sfx.toggle(); drawMute(); return Sfx.click(); }
   if (t.closest('#export')) { const out = await window.api.exportData(); if (out) { Sfx.stamp(9); pop('SAVED!', innerWidth / 2, 140); } return; }
+  if (t.closest('#import') && window.api.importData) {
+    if (saveT) { clearTimeout(saveT); saveT = null; await window.api.save(data); } // a pending save would overwrite the import on reload
+    if (await window.api.importData()) location.reload();
+    return;
+  }
   if (t.closest('#lockbtn')) return showLock();
 });
 
