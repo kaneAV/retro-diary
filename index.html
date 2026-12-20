@@ -2,51 +2,63 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src blob: data:">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; connect-src 'self' blob: data: https://api.github.com; worker-src 'self'; manifest-src 'self'">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff2d95">
+<link rel="manifest" href="manifest.webmanifest">
 <title>Retro Diary</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="fonts/archivo/400.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/archivo/700.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/bangers/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/caveat/700.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/special-elite/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/audiowide/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/bungee/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/bebas-neue/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="fonts/press-start-2p/index.css?v=mxoyj8n9">
-<link rel="stylesheet" href="style.css?v=mxoyj8n9">
-<link rel="stylesheet" href="dims.css?v=mxoyj8n9">
+<link rel="stylesheet" href="fonts.css?v=mxvat934">
+<link rel="stylesheet" href="style.css?v=mxvat934">
+<link rel="stylesheet" href="themes.css?v=mxvat934">
 </head>
-<body class="locked dim-hub">
-<header id="top">
-  <div class="logo"><span>RETRO</span><span>DIARY</span></div>
-  <nav class="nav">
-    <button class="btn" data-nav="timeline">Multiverse</button>
-    <button class="btn" data-nav="today">Today</button>
-    <button class="btn" data-nav="graph">Graph</button>
-    <button class="btn" data-nav="numbers">Numbers</button>
-    <button class="btn" data-nav="tags">Tags</button>
-  </nav>
-  <div class="tools">
-    <button class="btn" id="mute"></button>
-    <button class="btn" id="export" title="Copy your diary and photos to a folder">Export</button>
-    <button class="btn" id="import" title="Load a backup file (from the website or an Export)">Import</button>
-    <button class="btn" id="lockbtn">Lock</button>
+<body>
+<div id="world" class="s-2026">
+  <div id="bg"></div><div id="pat"></div><div id="deco"></div>
+  <canvas id="fx"></canvas>
+  <div id="app">
+    <header>
+      <button class="logo" aria-label="Retro Diary, open the Multiverse"><span>RETRO</span><span>DIARY</span></button>
+      <div class="grow"></div>
+      <nav>
+        <button class="btn" data-nav="years">Multiverse</button>
+        <button class="btn" data-nav="today">Today</button>
+        <button class="btn" data-nav="graph">Graph</button>
+        <button class="btn" data-nav="numbers">Numbers</button>
+        <button class="btn" data-nav="tags">Tags</button>
+      </nav>
+      <input class="search" id="q" type="search" placeholder="Search everything..." aria-label="Search your diary">
+      <span class="streak" id="streak" role="img" title="Days in a row with an entry"></span>
+      <button class="btn icon" data-nav="settings" aria-label="Settings" title="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.2 1.6 2 3.5 2.5-1a7.4 7.4 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.4 7.4 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></button>
+      <button class="btn icon" id="mute" aria-label="Sound on" title="Sound"></button>
+    </header>
+    <div id="crumbs"></div>
+    <main id="view"></main>
   </div>
-</header>
-<div id="crumbs"></div>
-<main id="view"></main>
-<div id="pops"></div>
-<div id="fx"></div>
-<div id="lightbox"></div>
-<div id="lock"></div>
-<script src="web.js?v=mxoyj8n9"></script>
-<script src="dates.js?v=mxoyj8n9"></script>
-<script src="sfx.js?v=mxoyj8n9"></script>
-<script src="graph.js?v=mxoyj8n9"></script>
-<script src="app.js?v=mxoyj8n9"></script>
+  <div id="lightbox"></div>
+  <div class="panel" id="toast" role="status"></div>
+</div>
+<div id="flip"></div>
+<div id="jump"></div>
+<div id="lock" class="s-2026"><div class="lockbox panel">
+  <h1 class="hl">RETRO DIARY</h1>
+  <p class="sub" id="lmsg">Enter your 4-number code</p>
+  <div class="pdots" id="pdots"><i></i><i></i><i></i><i></i></div>
+  <div class="pad" id="pad"></div>
+  <div id="forgot"></div>
+</div></div>
+<script src="web.js?v=mxvat934"></script>
+<script src="dates.js?v=mxvat934"></script>
+<script src="core.js?v=mxvat934"></script>
+<script src="events.js?v=mxvat934"></script>
+<script src="sfx.js?v=mxvat934"></script>
+<script src="fx.js?v=mxvat934"></script>
+<script src="charts.js?v=mxvat934"></script>
+<script src="deco.js?v=mxvat934"></script>
+<script src="wrapped.js?v=mxvat934"></script>
+<script src="sync.js?v=mxvat934"></script>
+<script src="app.js?v=mxvat934"></script>
 </body>
 </html>

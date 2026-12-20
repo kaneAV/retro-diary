@@ -1,0 +1,197 @@
+/* Retro Diary v7: one theme per year (2009-2034) plus one-day holiday and birthday themes. */
+/* 2009: Halftone City (v1), comic newsprint and Ben-Day dots */
+.s-2009 { --bg: #f3e6c8; --pat: radial-gradient(circle, rgba(226, 37, 43, .2) 1.7px, transparent 2.2px) 0 0 / 10px 10px, radial-gradient(circle, rgba(31, 95, 214, .13) 1.7px, transparent 2.2px) 5px 5px / 10px 10px; --pat-to: 40px 20px; --pat-t: 6s;
+  --paper: #fffaf0; --ink: #141414; --a1: #e2252b; --a2: #1f5fd6; --a3: #ffd21f; --fd: 'Bangers'; --ls: .03em;
+  --r: 10px; --bd: 3px solid #141414; --sh: 6px 6px 0 #141414; --sh-s: 3px 3px 0 #141414; --hl-sh: -3px 0 0 #00b7ff, 3px 0 0 #ff2a55, 6px 6px 0 #141414; }
+.s-2009 .panel:not(.btn), .s-2009.ycard .in { background: radial-gradient(circle, rgba(226, 37, 43, .12) 1.2px, transparent 1.6px) right bottom / 7px 7px, #fffaf0; }
+/* 2010: Flowers, a little meadow pattern and drifting petals */
+.s-2010 { --bg: radial-gradient(50% 40% at 15% 15%, #ffe0ea, transparent), radial-gradient(40% 40% at 90% 80%, #e2f5dc, transparent), #fff6f8;
+  --pat: radial-gradient(circle at 50% 30%, #ffb3c7 0 5px, transparent 5.5px) 0 0 / 70px 70px, radial-gradient(circle at 32% 50%, #ffb3c7 0 5px, transparent 5.5px) 0 0 / 70px 70px, radial-gradient(circle at 68% 50%, #ffb3c7 0 5px, transparent 5.5px) 0 0 / 70px 70px, radial-gradient(circle at 40% 70%, #ffb3c7 0 5px, transparent 5.5px) 0 0 / 70px 70px, radial-gradient(circle at 60% 70%, #ffb3c7 0 5px, transparent 5.5px) 0 0 / 70px 70px, radial-gradient(circle at 50% 52%, #ffd166 0 4px, transparent 4.5px) 0 0 / 70px 70px; --pat-to: 140px 70px; --pat-t: 24s; --pat-o: .55;
+  --paper: #ffffff; --ink: #4a2c3a; --a1: #ff6f91; --a2: #4fa96b; --a3: #ffc94d; --fd: 'Pacifico'; --fs: .88; --fx: #ff8fab, #ffc2d1, #ffffff;
+  --r: 26px; --rb: 18px; --bd: 2.5px solid #4a2c3a; --sh: 5px 6px 0 #ff9eb5; --sh-s: 3px 3px 0 #ff9eb5; }
+/* 2011: Summer, sky, sea and sand with the sun out */
+.s-2011 { --bg: radial-gradient(circle at 85% 12%, #fff7b0 0 50px, rgba(255, 230, 120, .5) 52px, transparent 140px), linear-gradient(180deg, #8fd8ff 0 52%, #2fb5d6 52% 66%, #ffe2a8 66%);
+  --pat: radial-gradient(circle at 50% 0, transparent 9px, rgba(255, 255, 255, .45) 10px 11.5px, transparent 12.5px) 0 59% / 30px 22px repeat-x; --pat-to: 60px 59%; --pat-t: 3s;
+  --paper: rgba(255, 255, 255, .88); --ink: #12405a; --a1: #ff7b54; --a2: #00a6c7; --a3: #ffd23f; --fd: 'Lilita One'; --fs: 1; --fx: #ffffff, #fff3a6, #ffd23f;
+  --r: 22px; --bd: 3px solid #12405a; --sh: 5px 6px 0 #ff7b54; --sh-s: 3px 3px 0 #ff7b54; }
+/* 2012: chalkboard */
+.s-2012 { --bg: radial-gradient(60% 40% at 30% 30%, rgba(255, 255, 255, .07), transparent), radial-gradient(50% 40% at 80% 70%, rgba(255, 255, 255, .05), transparent), #2f4a3a;
+  --paper: rgba(255, 255, 255, .05); --ink: #f4f1e8; --a1: #ffb3c6; --a2: #9fd3ff; --a3: #fff3a6; --on-a1: #2f4a3a; --on-a2: #2f4a3a; --fd: 'Fredericka the Great';
+  --r: 14px; --bd: 2.5px dashed rgba(244, 241, 232, .8); --sh: none; --hl-sh: 0 0 3px rgba(255, 255, 255, .6); }
+/* 2013: Pixel Brick (v1), blocky toy pixels on sky blue */
+.s-2013 { --bg: #5cc8f5; --pat: linear-gradient(45deg, rgba(255, 255, 255, .14) 25%, transparent 25% 75%, rgba(255, 255, 255, .14) 75%) 0 0 / 32px 32px, linear-gradient(45deg, rgba(255, 255, 255, .14) 25%, transparent 25% 75%, rgba(255, 255, 255, .14) 75%) 16px 16px / 32px 32px; --pat-to: 64px 32px; --pat-t: 3s; --pat-ease: steps(8);
+  --paper: #fffdf5; --ink: #1b1b1b; --a1: #e8322a; --a2: #1f9d3a; --a3: #ffc400; --fd: 'Press Start 2P'; --fs: .55;
+  --r: 4px; --bd: 4px solid #1b1b1b; --sh: 8px 8px 0 rgba(0, 0, 0, .3); --sh-s: 4px 4px 0 #1b1b1b; --hl-sh: 4px 4px 0 #1b1b1b, 8px 8px 0 #e8322a; }
+.s-2013 .hl, .s-2013.ycard .yname { line-height: 1.45; }
+.s-2013 .btn, .s-2013 .rb, .s-2013.ycard { transition-timing-function: steps(3); }
+/* 2014: Pattern Bazaar (v1), bright folk patterns and stacked colour shadows */
+.s-2014 { --bg: #ffb627; --pat: radial-gradient(circle, #d62839 0 4px, transparent 5px) 0 0 / 44px 44px, radial-gradient(circle, #7b2cbf 0 3px, transparent 4px) 22px 22px / 44px 44px, repeating-linear-gradient(45deg, rgba(255, 255, 255, .22) 0 11px, transparent 11px 22px), repeating-linear-gradient(-45deg, rgba(19, 137, 122, .12) 0 11px, transparent 11px 22px); --pat-to: 88px 44px; --pat-t: 7s;
+  --paper: #fff6e3; --ink: #1d1a16; --a1: #d62839; --a2: #13897a; --a3: #7b2cbf; --fd: 'Bungee'; --fs: .8;
+  --r: 16px; --bd: 4px solid #1d1a16; --sh: 6px 6px 0 #d62839, 12px 12px 0 #1d1a16; --sh-s: 3px 3px 0 #7b2cbf; --hl-sh: 4px 4px 0 #d62839, 8px 8px 0 #13897a; }
+.s-2014 .panel:not(.btn), .s-2014.ycard .in { background: linear-gradient(90deg, #d62839 0 25%, #13897a 25% 50%, #7b2cbf 50% 75%, #ffb627 75%) top / 100% 7px no-repeat, #fff6e3; }
+.s-2014 #crumbs, .s-2014 .sub, .s-2014 .avg { background: #fff6e3; border-radius: 8px; padding: 2px 10px; width: fit-content; }
+/* 2015: Paper Punk (v1), cut-paper zine with ransom letters and tape */
+.s-2015 { --bg: linear-gradient(103deg, rgba(255, 45, 111, .14) 0 28%, transparent 28% 63%, rgba(0, 168, 84, .1) 63%), #e7e1d0; --pat: repeating-linear-gradient(0deg, transparent 0 22px, rgba(0, 0, 0, .06) 22px 23px); --pat-to: 0 46px; --pat-t: 8s;
+  --paper: #fbf8ef; --ink: #121212; --a1: #ff2d6f; --a2: #00a854; --a3: #ffe600; --on-a2: #fff; --fd: 'Special Elite';
+  --r: 8px; --bd: 3px solid #121212; --sh: 5px 6px 0 #121212; --sh-s: 3px 3px 0 #121212; }
+.s-2015 .hl .w span { display: inline-block; background: #fff; border: 1.5px solid #121212; padding: 0 .06em; margin: 0 .03em; }
+.s-2015 .hl .w span:nth-child(3n + 1) { background: #121212; color: #fff; transform: rotate(3deg); font-family: 'Bangers', cursive; }
+.s-2015 .hl .w span:nth-child(3n) { background: #ffe600; transform: rotate(-4deg); }
+.s-2015 .hl .w span:nth-child(4n) { background: #ff2d6f; color: #fff; font-family: 'Bebas Neue', sans-serif; transform: rotate(2deg) translateY(4px); }
+.s-2015 .card:nth-child(odd) { transform: rotate(-.6deg); }
+.s-2015 .mpanel::before, .s-2015 .card::before, .s-2015 .lockbox::before, .s-2015.ycard .in::before { content: ''; position: absolute; top: -11px; left: 50%; width: 76px; height: 22px; background: rgba(255, 230, 0, .78); transform: translateX(-50%) rotate(-4deg); border-left: 2px dotted rgba(0, 0, 0, .2); border-right: 2px dotted rgba(0, 0, 0, .2); z-index: 1; }
+/* 2016: Autumn, warm sunset colours and falling leaves */
+.s-2016 { --bg: linear-gradient(180deg, #f9dcae 0%, #eda66c 55%, #b9582f 100%); --drift: 18s;
+  --pat: linear-gradient(90deg, rgba(120, 40, 10, .07) 50%, transparent 50%) 0 0 / 80px 80px, linear-gradient(rgba(120, 40, 10, .07) 50%, transparent 50%) 0 0 / 80px 80px; --pat-to: 80px 80px; --pat-t: 30s;
+  --paper: #fff4e3; --ink: #4a2512; --a1: #d9531e; --a2: #7d8f2e; --a3: #f2b33d; --fd: 'Kalam'; --fs: 1.05; --fx: #d9531e, #f2b33d, #a8321c;
+  --r: 18px; --bd: 3px solid #4a2512; --sh: 5px 6px 0 #b9582f; --sh-s: 3px 3px 0 #b9582f; }
+.s-2016 .hl, .s-2016.ycard .yname { font-weight: 700; }
+/* 2017: Watercolor Drift (v1), pastel washes that slowly move */
+.s-2017 { --bg: radial-gradient(38% 34% at 14% 18%, rgba(247, 160, 200, .55), transparent 70%), radial-gradient(34% 40% at 86% 22%, rgba(130, 210, 208, .55), transparent 70%), radial-gradient(44% 40% at 62% 88%, rgba(196, 176, 244, .6), transparent 70%), radial-gradient(30% 30% at 18% 86%, rgba(255, 212, 160, .55), transparent 70%), #f8f0f6; --drift: 11s;
+  --paper: rgba(255, 255, 255, .7); --blur: blur(6px); --ink: #2d2545; --a1: #e8508f; --a2: #229e9b; --a3: #8f6fe0; --fd: 'Caveat'; --fs: 1.3;
+  --r: 24px 16px 28px 14px; --bd: 2px solid rgba(45, 37, 69, .3); --sh: 0 14px 30px rgba(140, 90, 170, .2); --sh-s: 0 5px 12px rgba(140, 90, 170, .18); --hl-sh: 3px 3px 0 rgba(232, 80, 143, .35), -3px -2px 0 rgba(34, 158, 155, .35); }
+.s-2017 .hl, .s-2017.ycard .yname { font-weight: 700; }
+/* 2018: puffy clay */
+.s-2018 { --bg: radial-gradient(50% 60% at 20% 20%, #fbe3d2, transparent), radial-gradient(40% 50% at 80% 80%, #f2c7ad, transparent), #f6d7c3; --drift: 12s;
+  --paper: #f9e2d2; --ink: #6b3e2e; --a1: #ff7f50; --a2: #4fa85c; --a3: #ffcc33; --fd: 'Baloo 2'; --fs: 1.05;
+  --r: 32px; --rb: 22px; --bd: 2.5px solid #6b3e2e;
+  --sh: inset -6px -8px 14px rgba(107, 62, 46, .14), inset 6px 6px 12px rgba(255, 255, 255, .7), 5px 7px 0 rgba(107, 62, 46, .35);
+  --sh-s: inset -3px -4px 7px rgba(107, 62, 46, .16), inset 3px 3px 6px rgba(255, 255, 255, .7), 3px 4px 0 rgba(107, 62, 46, .3); }
+.s-2018 .hl, .s-2018.ycard .yname { font-weight: 800; }
+/* 2019: blueprint */
+.s-2019 { --bg: #1d4e89; --pat: linear-gradient(rgba(232, 241, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, rgba(232, 241, 255, .13) 1px, transparent 1px) 0 0 / 24px 24px; --pat-to: 48px 48px; --pat-t: 8s;
+  --paper: rgba(255, 255, 255, .07); --ink: #e8f1ff; --a1: #ffcc4d; --a2: #8fd3ff; --a3: #ffffff; --on-a1: #1d4e89; --on-a2: #1d4e89; --fd: 'Architects Daughter'; --fs: 1.05;
+  --r: 12px; --bd: 2px solid rgba(232, 241, 255, .85); --sh: 5px 5px 0 rgba(255, 204, 77, .55); }
+/* 2020: holo future */
+.s-2020 { --bg: conic-gradient(from 200deg at 70% 20%, #0e0e12, #1a1530, #0f2a33, #2a1530, #0e0e12); --drift: 10s;
+  --paper: rgba(255, 255, 255, .07); --blur: blur(14px); --ink: #f5f5ff; --a1: #b9a0ff; --a2: #5ee8f5; --a3: #ffb3e6; --on-a1: #111; --on-a2: #111; --fd: 'Unbounded'; --fs: .85;
+  --r: 20px; --bd: 2px solid rgba(185, 160, 255, .6); --sh: 5px 5px 0 rgba(94, 232, 245, .35), 0 0 30px rgba(94, 232, 245, .15); }
+.s-2020 .hl, .s-2020.ycard .yname { background: linear-gradient(90deg, #b9a0ff, #5ee8f5, #ffb3e6, #b9a0ff); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: holo 6s linear infinite; font-weight: 800; }
+@keyframes holo { to { background-position: 300% 0; } }
+/* 2021: Y2K chrome */
+.s-2021 { --bg: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, .9) 0 3%, transparent 3.5%), radial-gradient(circle at 75% 65%, rgba(255, 255, 255, .7) 0 2%, transparent 2.5%), linear-gradient(160deg, #c9d6ff, #e8e8f0 50%, #ffd3f5); --drift: 9s;
+  --paper: #f4f6fc; --ink: #1a1a40; --a1: #e61fc2; --a2: #0ea5d0; --a3: #9be22c; --fd: 'Orbitron'; --fs: .9;
+  --r: 26px; --rb: 999px; --bd: 2.5px solid #1a1a40; --sh: 0 0 0 3px #fff, 6px 7px 0 #9aa6c8; --sh-s: 0 0 0 2px #fff, 3px 4px 0 #9aa6c8; }
+.s-2021 .panel, .s-2021.ycard .in { background: linear-gradient(180deg, #ffffff, #e6eaf5 48%, #d3d9ea 52%, #f4f6fc); }
+.s-2021 .hl, .s-2021.ycard .yname { background: linear-gradient(180deg, #1a1a40, #6d77a8 50%, #1a1a40); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+/* 2022: Winter, cold blue snow light and falling snowflakes */
+.s-2022 { --bg: radial-gradient(60% 50% at 50% 0%, #ffffff, transparent), linear-gradient(180deg, #e3f1fb 0%, #bcd8ee 70%, #f4f9fd 100%); --drift: 20s;
+  --pat: radial-gradient(circle, rgba(255, 255, 255, .9) 1.5px, transparent 2px) 0 0 / 34px 34px, radial-gradient(circle, rgba(255, 255, 255, .6) 1px, transparent 1.5px) 17px 17px / 34px 34px; --pat-to: 34px 136px; --pat-t: 14s;
+  --paper: rgba(255, 255, 255, .82); --blur: blur(6px); --ink: #1d3557; --a1: #3a7bd5; --a2: #4cb3c9; --a3: #9fc7ea; --fd: 'Fredoka'; --fs: 1.02; --fx: #ffffff, #f2f9ff, #dcecfa;
+  --r: 24px; --rb: 18px; --bd: 2.5px solid #1d3557; --sh: 0 6px 0 #8fb8de; --sh-s: 0 3px 0 #8fb8de; }
+.s-2022 .hl, .s-2022.ycard .yname { font-weight: 700; }
+/* 2023: Steampunk, brass rivets, copper and old parchment */
+.s-2023 { --bg: radial-gradient(70% 60% at 50% 30%, #4a2e1a, transparent), #1e120a; --pat: radial-gradient(circle, #c9a227 2px, #6b4a1e 3px, transparent 3.5px) 0 0 / 46px 46px, linear-gradient(rgba(201, 162, 39, .08) 2px, transparent 2px) 0 0 / 46px 46px; --pat-to: 46px 0; --pat-t: 12s;
+  --paper: #33200f; --ink: #f3e3bf; --a1: #c8742a; --a2: #3f8a78; --a3: #d4a537; --on-a2: #fff; --fd: 'Cinzel Decorative'; --fb: Georgia; --fs: .92;
+  --r: 14px; --bd: 3px solid #8a5a2b; --sh: 0 0 0 3px #d4a537, 7px 7px 0 3px #120a05; --sh-s: 0 0 0 2px #d4a537, 3px 3px 0 2px #120a05; --hl-sh: 2px 2px 0 #d4a537, 4px 4px 0 #120a05; }
+.s-2023 .panel:not(.btn), .s-2023.ycard .in { background: radial-gradient(circle at 12px 12px, #e8c35a 3px, #6b4a1e 4.5px, transparent 5px), radial-gradient(circle at calc(100% - 12px) 12px, #e8c35a 3px, #6b4a1e 4.5px, transparent 5px), radial-gradient(circle at 12px calc(100% - 12px), #e8c35a 3px, #6b4a1e 4.5px, transparent 5px), radial-gradient(circle at calc(100% - 12px) calc(100% - 12px), #e8c35a 3px, #6b4a1e 4.5px, transparent 5px), linear-gradient(160deg, #4a2d1a, #2a190d); }
+.s-2023 .hl, .s-2023.ycard .yname { color: #e8c35a; }
+/* 2024: aurora glass */
+.s-2024 { --bg: radial-gradient(40% 50% at 20% 25%, rgba(63, 224, 197, .5), transparent), radial-gradient(45% 50% at 80% 30%, rgba(123, 92, 255, .55), transparent), radial-gradient(50% 45% at 55% 85%, rgba(255, 111, 181, .4), transparent), #0b1026; --drift: 8s;
+  --paper: rgba(255, 255, 255, .09); --blur: blur(18px); --ink: #eef0ff; --a1: #8b6cff; --a2: #2fd3b5; --a3: #ff6fb5; --fd: 'Outfit';
+  --r: 24px; --bd: 2px solid rgba(255, 255, 255, .35); --sh: 5px 6px 0 rgba(139, 108, 255, .45), 0 10px 40px rgba(0, 0, 0, .3); }
+.s-2024 .hl, .s-2024.ycard .yname { font-weight: 800; }
+/* 2025: Old Western, desert sunset and wanted-poster paper */
+.s-2025 { --bg: radial-gradient(circle at 70% 70%, #ffe08a 0 60px, rgba(255, 190, 90, .5) 62px, transparent 160px), linear-gradient(180deg, #f6c27a 0%, #e98d4c 62%, #9c4a26 62.2%, #7a3518 100%);
+  --pat: radial-gradient(ellipse 140px 60px at 15% 100%, #8a3c1d 99%, transparent 100%) 0 62% / 420px 120px repeat-x; --pat-to: -420px 62%; --pat-t: 60s;
+  --paper: #f3dfb4; --ink: #3b2312; --a1: #b33a1e; --a2: #3f6e8c; --a3: #e0a23b; --on-a2: #fff; --fd: 'Rye'; --fb: Georgia; --fs: .95; --fx: #c98b4a, #a36a35, #e8c38a;
+  --r: 10px; --bd: 3px solid #3b2312; --sh: inset 0 0 26px rgba(120, 60, 20, .35), 5px 6px 0 #6b3a1c; --sh-s: 3px 3px 0 #6b3a1c; }
+/* 2026: synthwave sunset, matches the app icon */
+.s-2026 { --bg: linear-gradient(180deg, #14041f 0%, #3b0b55 45%, #b0175f 85%, #ff5a6e 100%); --pat: linear-gradient(transparent 94%, rgba(255, 45, 149, .35) 94%) 0 0 / 100% 48px; --pat-to: 0 48px; --pat-t: 2s; --pat-o: .55;
+  --paper: rgba(25, 6, 40, .74); --blur: blur(6px); --ink: #ffe9f5; --a1: #ff2d95; --a2: #ffa53a; --a3: #2de2e6; --on-a2: #2a0640; --fd: 'Righteous';
+  --r: 16px; --bd: 2.5px solid #ff4fd8; --sh: 5px 5px 0 rgba(255, 45, 149, .55), 0 0 24px rgba(255, 45, 149, .35); --sh-s: 3px 3px 0 rgba(255, 45, 149, .5); --hl-sh: 0 0 18px rgba(255, 45, 149, .8); }
+.s-2026 .hl, .s-2026.ycard .yname { background: linear-gradient(180deg, #ff1f8e, #ffa53a 60%, #ff2fb8); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 0 10px rgba(255, 45, 149, .6)); }
+/* 2027: lo-fi room at dusk, rain on the window */
+.s-2027 { --bg: linear-gradient(180deg, #23244f 0%, #5b4482 55%, #e9925a 100%); --drift: 20s;
+  --paper: rgba(26, 22, 56, .62); --blur: blur(10px); --ink: #fbe9d7; --a1: #f7a072; --a2: #7fcfc6; --a3: #f4d35e; --on-a2: #1a1638; --fd: 'Nunito';
+  --r: 20px; --bd: 2px solid rgba(251, 233, 215, .5); --sh: 5px 6px 0 rgba(0, 0, 0, .3), 0 12px 34px rgba(0, 0, 0, .3); }
+.s-2027 .hl, .s-2027.ycard .yname, .s-2027 .mtop { font-weight: 900; }
+/* 2028: Galaxy, nebula clouds and a slow star field */
+.s-2028 { --bg: radial-gradient(40% 40% at 25% 30%, rgba(160, 60, 255, .45), transparent), radial-gradient(35% 45% at 78% 65%, rgba(40, 140, 255, .4), transparent), radial-gradient(30% 30% at 60% 20%, rgba(255, 90, 200, .3), transparent), #05030f; --drift: 16s;
+  --pat: radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent), radial-gradient(1px 1px at 90px 80px, #fff, transparent), radial-gradient(1.2px 1.2px at 150px 20px, #cfe8ff, transparent), radial-gradient(1px 1px at 60px 140px, #fff, transparent) 0 0 / 180px 180px; --pat-to: -180px 90px; --pat-t: 40s;
+  --paper: rgba(15, 10, 40, .7); --blur: blur(10px); --ink: #eae6ff; --a1: #ff7ad9; --a2: #7af0ff; --a3: #ffe27a; --on-a2: #05030f; --fd: 'Exo 2'; --fs: 1;
+  --r: 22px; --bd: 2px solid rgba(122, 240, 255, .5); --sh: 5px 5px 0 rgba(255, 122, 217, .4), 0 0 30px rgba(122, 240, 255, .15); --hl-sh: 0 0 20px rgba(122, 240, 255, .6); }
+.s-2028 .hl, .s-2028.ycard .yname { font-weight: 800; }
+/* 2029: Underwater, a coral reef with sun rays and fish */
+.s-2029 { --bg: conic-gradient(from 160deg at 50% -20%, transparent 0 8deg, rgba(255, 255, 255, .08) 8deg 12deg, transparent 12deg 22deg, rgba(255, 255, 255, .06) 22deg 25deg, transparent 25deg 40deg), linear-gradient(180deg, #2ec4d6 0%, #0b6fa4 50%, #083d6b 88%, #e8cf98 88.3%, #d9b97a 100%); --drift: 10s;
+  --pat: repeating-radial-gradient(ellipse at 40% -30%, transparent 0 34px, rgba(255, 255, 255, .05) 34px 38px); --pat-to: 0 76px; --pat-t: 5s;
+  --paper: rgba(255, 255, 255, .13); --blur: blur(12px); --ink: #eafcff; --a1: #ff7f6e; --a2: #ffd166; --a3: #7af0c9; --on-a2: #083d6b; --fd: 'Sniglet'; --fs: 1; --fx: #ff7f6e, #ffd166, #7af0c9;
+  --r: 28px; --rb: 20px; --bd: 2px solid rgba(234, 252, 255, .5); --sh: 5px 6px 0 rgba(8, 61, 107, .55); }
+.s-2029 .hl, .s-2029.ycard .yname { font-weight: 800; }
+/* 2030: Planets, retro space with a ringed planet */
+.s-2030 { --bg: radial-gradient(circle at 82% 22%, #ffb35c 0 70px, #e8873a 71px 76px, transparent 77px), radial-gradient(ellipse 170px 34px at 82% 22%, transparent 0 58%, rgba(255, 220, 170, .7) 59% 66%, transparent 67%), radial-gradient(circle at 10% 72%, #3fd2c7 0 42px, transparent 43px), radial-gradient(circle at 58% 88%, #e85d75 0 16px, transparent 17px), radial-gradient(60% 50% at 30% 30%, #262257, transparent), #12122b; --drift: 30s;
+  --pat: radial-gradient(1.4px 1.4px at 30px 40px, #fff, transparent), radial-gradient(1px 1px at 110px 90px, #fff, transparent), radial-gradient(1.2px 1.2px at 170px 30px, #ffe8c2, transparent) 0 0 / 200px 200px; --pat-to: -200px 0; --pat-t: 50s;
+  --paper: rgba(30, 28, 70, .78); --blur: blur(6px); --ink: #fff4e0; --a1: #ff9f43; --a2: #3fd2c7; --a3: #e85d75; --on-a2: #12122b; --fd: 'Audiowide'; --fs: .95;
+  --r: 22px; --bd: 2.5px solid #ff9f43; --sh: 5px 5px 0 #3fd2c7; --sh-s: 3px 3px 0 #3fd2c7; }
+/* 2031: Astral, zodiac rings and gold constellations */
+.s-2031 { --bg: radial-gradient(45% 45% at 50% 45%, rgba(157, 123, 255, .35), transparent), repeating-radial-gradient(circle at 50% 45%, transparent 0 118px, rgba(230, 180, 80, .14) 118px 120px), #160f2e; --drift: 40s;
+  --pat: radial-gradient(1.6px 1.6px at 20px 30px, #e6b450, transparent), radial-gradient(1.2px 1.2px at 120px 70px, #fff, transparent), linear-gradient(32deg, transparent 49.6%, rgba(230, 180, 80, .18) 49.6% 50.4%, transparent 50.4%) 0 0 / 160px 120px; --pat-to: 160px 120px; --pat-t: 45s;
+  --paper: rgba(22, 15, 46, .8); --blur: blur(6px); --ink: #f4e9ff; --a1: #e6b450; --a2: #9d7bff; --a3: #ff9ecf; --on-a1: #160f2e; --fd: 'Cinzel'; --fs: .95; --ls: .04em; --fx: #e6b450, #fff3c4, #c9b6ff;
+  --r: 18px; --bd: 3px double #e6b450; --sh: 0 0 26px rgba(157, 123, 255, .35), 4px 4px 0 rgba(230, 180, 80, .35); --hl-sh: 0 0 14px rgba(230, 180, 80, .6); }
+/* 2032: Stars, a cosy night sky with the moon */
+.s-2032 { --bg: radial-gradient(circle at 14% 16%, #fff5c9 0 46px, rgba(255, 245, 201, .25) 48px, transparent 120px), linear-gradient(180deg, #0b1a3a 0%, #1c2f6b 70%, #3a4d8f 100%); --drift: 30s;
+  --pat: radial-gradient(1.5px 1.5px at 25px 35px, #fff, transparent), radial-gradient(1px 1px at 95px 15px, #fff, transparent), radial-gradient(1.8px 1.8px at 150px 110px, #ffe9a8, transparent), radial-gradient(1px 1px at 60px 150px, #fff, transparent) 0 0 / 180px 180px; --pat-to: 180px 0; --pat-t: 70s;
+  --paper: rgba(255, 255, 255, .09); --blur: blur(10px); --ink: #fff8e1; --a1: #ffd76a; --a2: #8ab4ff; --a3: #ffb3c1; --on-a1: #0b1a3a; --on-a2: #0b1a3a; --fd: 'Gluten'; --fs: 1; --fx: #ffffff, #ffe9a8, #ffd76a;
+  --r: 24px; --bd: 2px solid rgba(255, 215, 106, .6); --sh: 4px 5px 0 rgba(255, 215, 106, .35); }
+.s-2032 .hl, .s-2032.ycard .yname { font-weight: 700; }
+/* 2033: Gold, champagne and gold foil */
+.s-2033 { --bg: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .55) 45%, transparent 60%), linear-gradient(160deg, #f7ecd2, #ecd8a8 60%, #f7ecd2); --drift: 7s;
+  --pat: radial-gradient(circle, rgba(201, 149, 43, .35) 1px, transparent 1.6px) 0 0 / 22px 22px; --pat-to: 22px 44px; --pat-t: 9s;
+  --paper: #fffaf0; --ink: #3a2a10; --a1: #c9952b; --a2: #8a6a2f; --a3: #f2d27a; --fd: 'Playfair Display'; --fs: 1; --fx: #c9952b, #f2d27a, #fff4c8;
+  --r: 18px; --bd: 3px solid #c9952b; --sh: 0 0 0 3px #fffaf0, 0 0 0 5px #e7c56a, 6px 7px 0 5px rgba(138, 106, 47, .35); --sh-s: 3px 3px 0 #8a6a2f; }
+.s-2033 .hl, .s-2033.ycard .yname { font-weight: 900; background: linear-gradient(180deg, #f7e08a, #c9952b 50%, #8a6a2f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* 2034: Christmas, deep green, candy stripes and snow */
+.s-2034 { --bg: radial-gradient(50% 40% at 50% 0%, rgba(255, 215, 120, .25), transparent), #1f4d33;
+  --pat: repeating-linear-gradient(45deg, rgba(214, 40, 40, .16) 0 14px, transparent 14px 28px, rgba(255, 255, 255, .08) 28px 42px, transparent 42px 56px); --pat-to: 80px 0; --pat-t: 12s;
+  --paper: #fff8f0; --ink: #2b1a12; --a1: #d62828; --a2: #1f7a4a; --a3: #f4c430; --fd: 'Mountains of Christmas'; --fs: 1.15; --fx: #ffffff, #ffffff, #ffe8a3;
+  --r: 20px; --bd: 3px solid #2b1a12; --sh: 5px 6px 0 #d62828; --sh-s: 3px 3px 0 #d62828; }
+.s-2034 .hl, .s-2034.ycard .yname, .s-2034 .logo { font-weight: 700; }
+.s-2034 .hl, .s-2034 .logo, .s-2034 .legend, .s-2034 #crumbs, .s-2034 .head .sub, .s-2034 main > section > .sub, .s-2034 main > section > .h3 { color: #fff8f0; }
+.s-2034 #crumbs .cur, .s-2034 .logo span:last-child { color: #ffd76a; }
+.s-2034 .panel:not(.btn), .s-2034.ycard .in { background: repeating-linear-gradient(90deg, #d62828 0 12px, #fff 12px 24px) top / 100% 8px no-repeat, #fff8f0; }
+
+/* ---------- holiday and birthday themes (one day only) ---------- */
+.h-newyear { --bg: radial-gradient(40% 30% at 20% 25%, rgba(255, 209, 102, .25), transparent), radial-gradient(35% 30% at 80% 20%, rgba(192, 200, 255, .25), transparent), linear-gradient(180deg, #0b1033, #050816); --pat: radial-gradient(1.5px 1.5px at 20px 30px, #ffd166, transparent), radial-gradient(1px 1px at 90px 70px, #fff, transparent) 0 0 / 140px 140px; --pat-to: 0 140px; --pat-t: 30s;
+  --paper: rgba(10, 14, 40, .78); --blur: blur(6px); --ink: #fff7e0; --a1: #ffd166; --a2: #9fb0ff; --a3: #ff6b9a; --on-a1: #111; --fd: 'Limelight'; --fx: #ffd166, #ffffff, #ff6b9a;
+  --r: 16px; --bd: 2px solid #ffd166; --sh: 0 0 0 4px #050816, 0 0 0 6px #ffd166; --sh-s: 0 0 0 2px #050816, 0 0 0 3px #ffd166; }
+.h-valentine { --bg: radial-gradient(50% 40% at 50% 0%, #ffd0dc, transparent), #ffe4ec; --pat: radial-gradient(circle at 40% 40%, rgba(230, 57, 98, .18) 0 6px, transparent 6.5px), radial-gradient(circle at 60% 40%, rgba(230, 57, 98, .18) 0 6px, transparent 6.5px), conic-gradient(from 135deg at 50% 62%, rgba(230, 57, 98, .18) 0 90deg, transparent 90deg) 0 0 / 50px 50px; --pat-to: 0 -100px; --pat-t: 10s;
+  --paper: #ffffff; --ink: #6b1d3a; --a1: #e63962; --a2: #ff7aa2; --a3: #ffc2d4; --fd: 'Pacifico'; --fs: .9; --fx: #e63962, #ff8fab, #ffc2d4;
+  --r: 26px; --rb: 18px; --bd: 3px solid #6b1d3a; --sh: 5px 6px 0 #e63962; --sh-s: 3px 3px 0 #e63962; }
+.h-stpatrick { --bg: radial-gradient(50% 40% at 50% 0%, rgba(255, 255, 255, .2), transparent), linear-gradient(180deg, #2f8f46, #1b5e2f); --pat: radial-gradient(circle, rgba(255, 255, 255, .08) 6px, transparent 6.5px) 0 0 / 46px 46px; --pat-to: 46px 46px; --pat-t: 9s;
+  --paper: #f4fbef; --ink: #12391d; --out: #f4fbef; --a1: #e8a900; --a2: #1f8a3a; --a3: #7ed957; --fd: 'Lilita One'; --fx: #7ed957, #2fbf55, #f2c200;
+  --r: 20px; --bd: 3px solid #12391d; --sh: 5px 6px 0 #f2b705; --sh-s: 3px 3px 0 #f2b705; }
+.h-easter { --bg: linear-gradient(180deg, transparent 82%, #9dd67c 82%), repeating-linear-gradient(135deg, #fff6d6 0 40px, #e6f7ff 40px 80px, #ffe6f0 80px 120px); --pat: radial-gradient(circle, rgba(255, 255, 255, .7) 2px, transparent 2.5px) 0 0 / 40px 40px; --pat-to: 40px 0; --pat-t: 8s;
+  --paper: #ffffff; --ink: #3d3a5c; --a1: #ff7eb9; --a2: #5ab8f5; --a3: #ffe066; --fd: 'Fredoka'; --fx: #ff9ecb, #7cc6fe, #ffe066;
+  --r: 28px; --rb: 20px; --bd: 2.5px solid #3d3a5c; --sh: 5px 6px 0 #9dd67c; --sh-s: 3px 3px 0 #9dd67c; }
+.h-easter .hl { font-weight: 700; }
+.h-mothers { --bg: radial-gradient(35% 30% at 15% 20%, #ffd6e6, transparent), radial-gradient(35% 30% at 85% 75%, #e6dcff, transparent), #fdf0f5; --drift: 14s;
+  --paper: #ffffff; --ink: #5a2a4a; --a1: #e0578d; --a2: #8a6ad0; --a3: #ffc6d9; --fd: 'Caveat'; --fs: 1.3; --fx: #ff9ec4, #c9b3ff, #ffffff;
+  --r: 24px; --bd: 2px solid #5a2a4a; --sh: 4px 5px 0 #e9b7cf; --sh-s: 2px 3px 0 #e9b7cf; }
+.h-mothers .hl { font-weight: 700; }
+.h-fathers { --bg: radial-gradient(70% 30% at 30% 100%, #6cbf5a 99%, transparent 100%), radial-gradient(60% 25% at 85% 100%, #58a84a 99%, transparent 100%), radial-gradient(circle at 85% 14%, #ffe27a 0 40px, transparent 42px), linear-gradient(180deg, #a9dcff, #e9f7ff 70%);
+  --paper: #ffffff; --ink: #1c3557; --a1: #2b7bd6; --a2: #3f9c3f; --a3: #ffb703; --fd: 'Bebas Neue'; --fs: 1.12; --ls: .02em; --fx: #ffffff, #e8f5ff, #ffe27a;
+  --r: 18px; --bd: 3px solid #1c3557; --sh: 5px 6px 0 #2b7bd6; --sh-s: 3px 3px 0 #2b7bd6; }
+.h-july4 { --bg: linear-gradient(180deg, transparent 80%, rgba(255, 255, 255, .1) 80%), repeating-linear-gradient(180deg, #13235b 0 70%, #13235b 70%), #13235b; --pat: radial-gradient(circle, rgba(255, 255, 255, .5) 1.5px, transparent 2px) 0 0 / 36px 36px, repeating-linear-gradient(180deg, transparent 0 82%, rgba(214, 40, 57, .55) 82% 86%, rgba(255, 255, 255, .5) 86% 90%) 0 0 / 100% 100%; --pat-to: 36px 0; --pat-t: 6s;
+  --paper: #ffffff; --ink: #13235b; --out: #ffffff; --a1: #d62839; --a2: #1d4ed8; --a3: #f1f5ff; --on-a2: #fff; --fd: 'Bungee'; --fs: .85; --fx: #d62839, #ffffff, #5b8cff;
+  --r: 14px; --bd: 3px solid #13235b; --sh: 5px 6px 0 #d62839; --sh-s: 3px 3px 0 #d62839; }
+.h-unity { --bg: linear-gradient(180deg, #161616 0 34%, #7d0e0e 34% 67%, #a87b06 67%); --drift: 40s; --pat: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .45));
+  --paper: rgba(255, 255, 255, .94); --ink: #111; --out: #fff6d6; --a1: #dd0000; --a2: #222; --a3: #ffce00; --fd: 'Bebas Neue'; --fs: 1.12; --ls: .02em; --fx: #dd0000, #ffce00, #ffffff;
+  --r: 14px; --bd: 3px solid #111; --sh: 5px 6px 0 #ffce00; --sh-s: 3px 3px 0 #ffce00; }
+.h-wall { --bg: radial-gradient(18% 14% at 12% 70%, rgba(255, 62, 165, .55), transparent), radial-gradient(16% 14% at 35% 80%, rgba(0, 180, 216, .5), transparent), radial-gradient(14% 12% at 70% 75%, rgba(255, 214, 10, .55), transparent), linear-gradient(90deg, rgba(0, 0, 0, .18) 2px, transparent 2px) 0 0 / 130px 100%, linear-gradient(180deg, #b5babf, #8f959b);
+  --paper: rgba(255, 255, 255, .92); --ink: #1b1b1b; --a1: #ff3ea5; --a2: #0096c7; --a3: #ffd60a; --fd: 'Rubik Spray Paint'; --fx: #ff3ea5, #00b4d8, #ffd60a;
+  --r: 12px; --bd: 3px solid #1b1b1b; --sh: 5px 6px 0 #ff3ea5; --sh-s: 3px 3px 0 #ff3ea5; }
+.h-halloween { --bg: radial-gradient(circle at 82% 18%, #ffb347 0 54px, rgba(255, 140, 0, .35) 56px, transparent 150px), linear-gradient(180deg, #1a0b2e, #2d0f3f 70%, #120720); --drift: 18s;
+  --paper: rgba(20, 8, 30, .82); --blur: blur(6px); --ink: #ffe7c2; --a1: #ff7b00; --a2: #8e44ff; --a3: #b6ff4a; --on-a1: #1a0b2e; --fd: 'Creepster'; --fs: 1.1; --ls: .03em; --fx: #1a1a1a, #2b2b2b, #ff7b00;
+  --r: 16px; --bd: 2.5px solid #ff7b00; --sh: 5px 6px 0 #8e44ff; --sh-s: 3px 3px 0 #8e44ff; --hl-sh: 0 0 14px rgba(255, 123, 0, .7); }
+.h-nikolaus { --bg: linear-gradient(180deg, transparent 86%, #ffffff 86%), radial-gradient(50% 40% at 50% 0%, #e53935, transparent), #9e1b1b; --pat: radial-gradient(circle, rgba(255, 202, 40, .5) 1.6px, transparent 2px) 0 0 / 50px 50px; --pat-to: 0 100px; --pat-t: 12s;
+  --paper: #fffaf3; --ink: #3b0d0d; --out: #fffaf3; --a1: #c62828; --a2: #2e7d32; --a3: #ffca28; --fd: 'Mountains of Christmas'; --fs: 1.15; --fx: #ffffff, #ffe082, #ffffff;
+  --r: 20px; --bd: 3px solid #3b0d0d; --sh: 5px 6px 0 #ffca28; --sh-s: 3px 3px 0 #ffca28; }
+.h-xmas { --bg: linear-gradient(180deg, transparent 84%, #f4f8ff 84%), radial-gradient(40% 30% at 50% 0%, rgba(255, 230, 150, .2), transparent), linear-gradient(180deg, #0e1a3b, #1d2f5e);
+  --paper: #fffdf8; --ink: #1c1c2e; --out: #fffdf8; --a1: #d62828; --a2: #2a9d8f; --a3: #f4c430; --fd: 'Mountains of Christmas'; --fs: 1.15; --fx: #ffffff, #ffffff, #fff3c4;
+  --r: 20px; --bd: 3px solid #1c1c2e; --sh: 5px 6px 0 #2a9d8f; --sh-s: 3px 3px 0 #2a9d8f; }
+.h-nikolaus .hl, .h-xmas .hl, .h-nikolaus .logo, .h-xmas .logo { font-weight: 700; }
+.h-birthday { --bg: radial-gradient(circle, #ff4f9a 2px, transparent 2.5px) 0 0 / 60px 60px, radial-gradient(circle, #3ec6ff 2px, transparent 2.5px) 30px 30px / 60px 60px, radial-gradient(circle, #ffcf3f 2px, transparent 2.5px) 15px 45px / 60px 60px, #fff6d8;
+  --pat: linear-gradient(60deg, transparent 48%, rgba(255, 79, 154, .25) 48% 52%, transparent 52%) 0 0 / 70px 70px; --pat-to: 0 140px; --pat-t: 7s;
+  --paper: #ffffff; --ink: #3a2350; --a1: #ff4f9a; --a2: #2bb5f0; --a3: #ffcf3f; --fd: 'Lilita One'; --fx: #ff4f9a, #3ec6ff, #ffcf3f;
+  --r: 24px; --rb: 18px; --bd: 3px solid #3a2350; --sh: 5px 6px 0 #3ec6ff; --sh-s: 3px 3px 0 #3ec6ff; }
+.s-2034 { --out: #fff8f0; }

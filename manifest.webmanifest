@@ -1,0 +1,29 @@
+{
+  "name": "Retro Diary",
+  "short_name": "Retro Diary",
+  "description": "Rate your years, months, weeks and days.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#14041f",
+  "theme_color": "#ff2d95",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Today's entry",
+      "url": "./#today"
+    }
+  ]
+}

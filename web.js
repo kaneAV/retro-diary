@@ -1,11 +1,11 @@
 // Web (GitHub Pages) stand-in for the Electron bridge in preload.cjs.
 // Everything stays in this browser's IndexedDB, encrypted with AES-GCM under a key derived from the PIN.
-// Nothing is sent anywhere: the page makes no network requests with your data.
+// Nothing is sent anywhere unless you turn on sync (sync.js), which encrypts before uploading.
 (() => {
   const EMPTY = () => ({ v: 1, e: {}, tags: [] });
   const ITER = 600000;
   const te = new TextEncoder(), td = new TextDecoder();
-  const b64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+  const b64 = u => { const a = new Uint8Array(u); let s = ''; for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(s); };
   const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const isData = d => d && typeof d === 'object' && d.e && typeof d.e === 'object' && !Array.isArray(d.e) && Array.isArray(d.tags);
 
@@ -95,6 +95,29 @@
       } catch { return false; }
     },
     photoUrl: n => urls[n] || '',
+    putMedia: async (name, blob) => { if (!key || !/^[\w.-]+$/.test(name)) return false; await putPhoto(name, blob); return true; },
+    hasMedia: async name => !!urls[name],
+    secretGet: async () => { const r = key && await get('secret'); return r ? JSON.parse(td.decode(await dec(key, r))) : null; },
+    secretSet: async obj => { if (!key) return false; if (obj === null) await tx('readwrite', st => { st.delete('secret'); }); else await put('secret', await enc(key, te.encode(JSON.stringify(obj)))); return true; },
+    importData: async () => {
+      if (!key) return false;
+      const [f] = await pickFiles('.json,application/json');
+      if (!f) return false;
+      let d;
+      try { d = JSON.parse(await f.text()); } catch { alert("That file isn't a Retro Diary backup."); return false; }
+      if (!isData(d)) { alert("That file isn't a Retro Diary backup."); return false; }
+      const n = Object.keys(d.e).length, cur = Object.keys(mem?.e || {}).length;
+      if (!confirm(`Replace the diary in this browser (${cur} entries) with this backup (${n} entries)?`)) return false;
+      for (const [name, url] of Object.entries(d.photos || {})) {
+        if (/^[\w.-]+$/.test(name) && /^data:(image|audio)\//.test(url)) await putPhoto(name, await (await fetch(url)).blob());
+      }
+      delete d.photos;
+      mem = null;
+      await window.api.save(d);
+      return true;
+    },
+    installable: () => !!installEvt,
+    install: async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; },
     addPhotos: async day => {
       if (!key || !/^\d{4}-\d\d-\d\d$/.test(String(day))) return [];
       const names = [];
@@ -109,7 +132,7 @@
     // A plain (unencrypted) backup file in your Downloads: your diary plus the photos it uses.
     exportData: async () => {
       if (!mem) return null;
-      const used = new Set(Object.values(mem.e).flatMap(x => x.photos || []));
+      const used = new Set(Object.values(mem.e).flatMap(x => [...(x.photos || []), ...(x.voice || [])]));
       const photos = {};
       for (const n of used) {
         if (!urls[n]) continue;
@@ -120,47 +143,23 @@
       const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([JSON.stringify({ ...mem, photos })], { type: 'application/json' })), download: name });
       a.click();
       await put('lastExport', Date.now());
-      const b = document.getElementById('export');
-      b.textContent = 'Export';
-      b.classList.remove('nag');
       return name;
     },
-    forgotHtml: '<p class="forgot">Forgot it? Your diary is encrypted with this PIN, so nobody can open it without it, not even you. <button class="linkbtn" id="ddreset">Start over</button> wipes this browser\'s copy, then you can import a backup.</p>',
+    forgotHtml: '<p class="forgot">Forgot it? Your diary is encrypted with this code, so nobody can open it without it, not even you. <button class="linkbtn" id="ddreset">Start over</button> wipes this browser\'s copy, then you can import a backup.</p>',
   };
 
-  /* ---------- web-only extras: backup reminder, Import, Start over ---------- */
+  /* ---------- web-only extras: backup reminder, phone install, Start over ---------- */
+  // without sync the diary only lives in this browser, so nudge for a backup file every two weeks
   async function backupHint() {
-    const last = await get('lastExport');
-    if (Object.keys(mem.e).length && (!last || Date.now() - last > 14 * 864e5)) {
-      const b = document.getElementById('export');
-      b.textContent = 'Back up!';
-      b.title = 'Your diary only lives in this browser. Download a backup file now and then.';
-      b.classList.add('nag');
-    }
+    const last = await get('lastExport'), synced = await get('secret');
+    if (!synced && Object.keys(mem.e).length && (!last || Date.now() - last > 14 * 864e5))
+      setTimeout(() => typeof toast === 'function' && toast('Your diary only lives in this browser. Settings > Export backup now and then.'), 2500);
   }
-
-  addEventListener('DOMContentLoaded', () => {
-    document.getElementById('export').title = 'Download a backup file of your diary and photos';
-  });
+  let installEvt = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 
   document.addEventListener('click', async e => {
-    if (e.target.closest('#import')) {
-      if (!key) return;
-      const [f] = await pickFiles('.json,application/json');
-      if (!f) return;
-      let d;
-      try { d = JSON.parse(await f.text()); } catch { return alert("That file isn't a Retro Diary backup."); }
-      if (!isData(d)) return alert("That file isn't a Retro Diary backup.");
-      const n = Object.keys(d.e).length, cur = Object.keys(mem?.e || {}).length;
-      if (!confirm(`Replace the diary in this browser (${cur} entries) with this backup (${n} entries)?`)) return;
-      for (const [name, url] of Object.entries(d.photos || {})) {
-        if (/^[\w.-]+$/.test(name) && /^data:image\//.test(url)) await putPhoto(name, await (await fetch(url)).blob());
-      }
-      delete d.photos;
-      mem = null;
-      await window.api.save(d);
-      location.reload();
-    }
     if (e.target.closest('#ddreset')) {
       if (!confirm('Delete the diary stored in this browser? This cannot be undone.')) return;
       if (!confirm('Really delete it? Only a backup file can bring it back.')) return;
