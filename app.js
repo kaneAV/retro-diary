@@ -37,7 +37,7 @@ function set(k, patch) {
   save();
 }
 function setSettings(patch) { Object.assign(data.settings, patch, { u: Date.now() }); save(); }
-function save() { clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; window.api.save(data); if (window.Sync) Sync.soon(); }, 400); }
+function save() { clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; window.api.save(data); Sync.soon(); }, 400); }
 addEventListener('beforeunload', () => { if (saveT) { clearTimeout(saveT); window.api.saveSync(data); } });
 const ui = (() => { try { return JSON.parse(localStorage.getItem('rd-ui')) || {}; } catch { return {}; } })(); // non-secret look settings readable before unlock
 const saveUi = p => { Object.assign(ui, p); localStorage.setItem('rd-ui', JSON.stringify(ui)); };
@@ -526,7 +526,7 @@ async function unlock() {
   setTimeout(() => {
     $('#lock').classList.add('gone'); $('#world').classList.add('open');
     applyTheme(themeFor(route)); render(); drawMute();
-    if (window.Sync) Sync.start();
+    Sync.start();
   }, 650);
 }
 function normalize(d) {
@@ -555,4 +555,5 @@ window.api.onGoToday?.(() => { if (data) goTo({ v: 'day', k: today() }); });
   $('#deco').innerHTML = '';
   drawMute();
   showLock();
+  if (window.api.pickFolder) Sync.start(); // desktop app: sync on startup, before unlocking
 })();

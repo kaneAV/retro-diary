@@ -4,7 +4,7 @@
 // Merge rule: for every entry the copy changed last wins (entries carry u = time of last change).
 const Sync = (() => {
   const API = 'https://api.github.com', DEVICE_ONLY = ['cameraFolders', 'backupFolder', 'reminder'];
-  let cfg = null, branch = null, keyCache = {}, keyPass = null, busy = false, again = false, last = 0, msg = '', soonT = null, every = null;
+  let cfg = null, started = false, branch = null, keyCache = {}, keyPass = null, busy = false, again = false, last = 0, msg = '', soonT = null, every = null;
   const te = new TextEncoder(), td = new TextDecoder();
   const toB64 = u8 => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode(...u8.subarray(i, i + 0x8000)); return btoa(s); };
   const fromB64 = s => Uint8Array.from(atob(s.replace(/\s/g, '')), c => c.charCodeAt(0));
@@ -74,7 +74,7 @@ const Sync = (() => {
         if (changedHere) {
           Object.assign(data, { e: merged.e, tags: merged.tags, settings: { ...DEFAULTS, ...merged.settings } });
           window.api.save(data);
-          if (!document.activeElement?.matches('input, textarea')) { applyTheme(themeFor(route)); render(); }
+          if (shown() && !document.activeElement?.matches('input, textarea')) { applyTheme(themeFor(route)); render(); }
         }
         const share = { ...merged, settings: Object.fromEntries(Object.entries(merged.settings).filter(([k]) => !DEVICE_ONLY.includes(k))) };
         if (JSON.stringify(share) !== JSON.stringify({ ...remote, settings: Object.fromEntries(Object.entries(remote.settings || {}).filter(([k]) => !DEVICE_ONLY.includes(k))) })) {
@@ -89,7 +89,7 @@ const Sync = (() => {
           if (here && !t[path] && up < 15) { msg = `Uploading ${n}...`; paint(); await put(path, await seal(await mediaBytes(n), salt)); up++; }
           else if (!here && t[path] && down < 30) { msg = `Downloading ${n}...`; paint(); await window.api.putMedia(n, new Blob([await open(await blob(t[path]), salt)], { type: mime(n) })); down++; }
         }
-        if (down && route.v === 'day' && !document.activeElement?.matches('input, textarea')) render();
+        if (down && shown() && route.v === 'day' && !document.activeElement?.matches('input, textarea')) render();
         if (up === 15 || down === 30) again = true;
         break;
       }
@@ -98,6 +98,7 @@ const Sync = (() => {
     busy = false; paint();
     if (again) { again = false; setTimeout(run, 1500); }
   }
+  const shown = () => document.getElementById('world').classList.contains('open'); // the diary is unlocked and showing
   function paint() { const el = document.getElementById('syncstate'); if (el) el.textContent = status(); }
   function status() {
     if (msg) return msg;
@@ -106,7 +107,14 @@ const Sync = (() => {
     return m < 1 ? 'Synced just now' : `Synced ${m} min ago`;
   }
   return {
-    start() { window.api.secretGet().then(c => { cfg = c; if (c?.token) { run(); clearInterval(every); every = setInterval(run, 5 * 60000); addEventListener('online', run); } }); },
+    // runs once per launch (later calls just sync again): reads the saved settings, syncs, then every 5 minutes and when back online
+    async start() {
+      cfg = await window.api.secretGet();
+      if (!cfg?.token) return;
+      if (started) return run();
+      started = true; run(); every = setInterval(run, 5 * 60000); addEventListener('online', run);
+      if (route.v === 'settings' && shown()) render();
+    },
     soon() { if (!cfg?.token) return; clearTimeout(soonT); soonT = setTimeout(run, 15000); },
     panel() {
       if (cfg?.token) return `<p class="sub"><b id="syncstate">${esc(status())}</b> &middot; repository ${esc(cfg.repo)}</p><div class="links"><button class="btn" data-sync="now">Sync now</button><button class="btn" data-sync="off">Turn off</button></div>`;
@@ -118,10 +126,11 @@ const Sync = (() => {
     async action(a) {
       Snd.click();
       if (a === 'now') return run();
-      if (a === 'off') { if (!confirm('Turn off sync on this device? Your diary stays here and on GitHub.')) return; await window.api.secretSet(null); cfg = null; branch = null; keyCache = {}; clearInterval(every); return render(); }
+      if (a === 'off') { if (!confirm('Turn off sync on this device? Your diary stays here and on GitHub.')) return; await window.api.secretSet(null); cfg = null; started = false; branch = null; keyCache = {}; clearInterval(every); return render(); }
       const repo = document.getElementById('syRepo').value.trim().replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''), token = document.getElementById('syToken').value.trim(), pass = document.getElementById('syPass').value;
       if (!/^[\w.-]+\/[\w.-]+$/.test(repo) || !token || pass.length < 8) { toast('Fill in the repository, the token and a sync password of 8+ characters'); return Snd.wrong(); }
-      await window.api.secretSet({ repo, token, pass }); cfg = { repo, token, pass }; branch = null; keyCache = {};
+      if (!await window.api.secretSet({ repo, token, pass })) { toast('Could not save the sync settings on this device'); return Snd.wrong(); }
+      cfg = { repo, token, pass }; branch = null; keyCache = {};
       render(); this.start();
     },
   };
