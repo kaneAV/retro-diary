@@ -29,11 +29,11 @@ const rOf = k => get(k).r;
 const DEFAULTS = { themes: {}, birthdays: [], holidays: true, autoTags: true, tagColors: {}, cameraFolders: [], backupFolder: '', reminder: { on: false, time: '21:00' }, u: 0 };
 const S = () => data.settings;
 const isEmpty = e => !e.r && !e.title && !e.text && !e.notes && !e.song && !(e.tags || []).length && !(e.photos || []).length && !(e.voice || []).length && !(e.stickers || []).length;
-// every change goes through set(): it stamps the entry for sync and drops entries that became empty
+// every change goes through set(): it stamps the entry for sync; an emptied entry becomes a stamped stub
 function set(k, patch) {
   const e = { ...get(k), ...patch, u: Date.now() };
   for (const f of ['r', 'song']) if (e[f] === undefined || e[f] === '') delete e[f];
-  if (isEmpty(e)) delete data.e[k]; else data.e[k] = e;
+  data.e[k] = isEmpty(e) ? { u: e.u } : e; // an emptied day stays as a stamped stub so the clearing syncs too
   save();
 }
 function setSettings(patch) { Object.assign(data.settings, patch, { u: Date.now() }); save(); }

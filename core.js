@@ -112,9 +112,16 @@
   }
 
   /* sync: newer copy of each entry wins (entries carry u = last change in ms) */
+  // how much a day holds: used only when two copies have the same (or no) change time
+  const weight = v => (v.r ? 1 : 0) + `${v.title || ''}${v.text || ''}${v.notes || ''}`.length + 20 * ((v.photos || []).length + (v.tags || []).length);
+  function newer(a, b) { // true if a should replace b; identical on every device, so both sides agree
+    if ((a.u || 0) !== (b.u || 0)) return (a.u || 0) > (b.u || 0);
+    if (weight(a) !== weight(b)) return weight(a) > weight(b);
+    return JSON.stringify(a) > JSON.stringify(b);
+  }
   function merge(local, remote) {
-    const e = { ...remote.e };
-    for (const [k, v] of Object.entries(local.e || {})) if (!e[k] || (v.u || 0) >= (e[k].u || 0)) e[k] = v;
+    const e = { ...remote.e };   // a day only one side has is always kept
+    for (const [k, v] of Object.entries(local.e || {})) if (!e[k] || newer(v, e[k])) e[k] = v;
     const ls = local.settings || {}, rs = remote.settings || {};
     return { v: 1, e, tags: [...new Set([...(local.tags || []), ...(remote.tags || [])])], settings: (rs.u || 0) > (ls.u || 0) ? rs : ls };
   }
